@@ -229,3 +229,5 @@ def test_missing_table_maps_to_table_exists(table: str) -> None:
     assert result["METRIC_NAME"] == "table_exists"
     assert result["RESULT"] == "FAIL"
     assert result["TABLE"] == table
+    assert check.message is not None
+    assert table in check.message

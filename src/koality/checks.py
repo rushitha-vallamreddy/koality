@@ -427,6 +427,7 @@ class DataQualityCheck(abc.ABC):
                     "RESULT": "FAIL",
                 }
                 self.result = result_dict
+                self.message = f"{self.identifier}: Table {self.table} not found."
                 return result_dict
             result = "ERROR"
             self.message = f"{self.identifier}: Metric {self.name} query errored with {error}"
